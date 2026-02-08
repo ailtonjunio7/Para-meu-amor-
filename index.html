@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Você 💞</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #b30059;
+  overflow: hidden;
+  color: white;
+}
+
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.page.active {
+  display: flex;
+}
+
+h1, p {
+  max-width: 700px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d94;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- PÁGINA 1 -->
+<div class="page active">
+  <h1>Oi amor 💖</h1>
+  <p>
+    Eu fiz isso aqui com todo carinho do mundo só pra você.
+    Cada detalhe foi pensado com amor, porque você é muito especial pra mim
+    e eu queria te mostrar isso de um jeito diferente.
+  </p>
+  <button onclick="nextPage()">continua 💞</button>
+</div>
+
+<!-- PÁGINA 2 -->
+<div class="page">
+  <button onclick="reveal()">oiiii minha vida, aperte aqui para revelar essa mensagem que eu fiz pra você 🥰</button>
+  <p id="msg" style="display:none; margin-top:20px;">
+    Eu te amo de um jeito que nem sei explicar direito.
+    Você é a pessoa que me faz sorrir sem perceber, que me acalma,
+    que me faz querer ser melhor todos os dias.
+    Eu quero que seja você, só você, hoje e sempre.
+    Seu jeito, seu sorriso, sua presença… tudo em você me encanta.
+    Obrigado por existir e por fazer parte da minha vida.
+  </p>
+  <button id="btn2" style="display:none" onclick="nextPage()">continua 💞</button>
+</div>
+
+<!-- PÁGINA 3 -->
+<div class="page">
+  <h1>Descubra o quanto eu te amo 💘</h1>
+  <p>Clique no botão para descobrir</p>
+  <button onclick="alert('Eu te amo MAIS do que palavras conseguem explicar 💖')">Descobrir</button>
+  <button onclick="nextPage()">continua 💞</button>
+</div>
+
+<!-- PÁGINA 4 -->
+<div class="page">
+  <h1>Clique no meu coração ❤️</h1>
+  <button onclick="alert('Você é meu coração todinho 💗')">❤️</button>
+  <button onclick="nextPage()">continua 💞</button>
+</div>
+
+<!-- PÁGINA 5 -->
+<div class="page">
+  <h1>Nosso futuro ✨</h1>
+  <p>Escolhe com quem você quer dividir sua vida:</p>
+  <button onclick="alert('Resposta correta 💖 É comigo!')">Com você</button>
+</div>
+
+<script>
+let pageIndex = 0;
+const pages = document.querySelectorAll('.page');
+
+function nextPage() {
+  pages[pageIndex].classList.remove('active');
+  pageIndex++;
+  pages[pageIndex].classList.add('active');
+}
+
+function reveal() {
+  document.getElementById('msg').style.display = 'block';
+  document.getElementById('btn2').style.display = 'inline-block';
+}
+
+// corações
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = '💖';
+  heart.style.left = Math.random() * 100 + 'vw';
+  document.querySelector('.hearts').appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
